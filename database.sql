@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS employee_management_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE employee_management_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(30) DEFAULT NULL,
+    department VARCHAR(120) NOT NULL,
+    job_title VARCHAR(120) NOT NULL,
+    salary DECIMAL(12,2) DEFAULT NULL,
+    date_hired DATE DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
